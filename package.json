@@ -1,0 +1,26 @@
+{
+    "name": "one-click-dark-mode",
+    "version": "1.0.0",
+    "description": "One click darkMode - Apply dark mode to any website with a single click",
+    "scripts": {
+        "generate-icons": "node scripts/generate-icons.js",
+        "prebuild": "npm run generate-icons",
+        "build": "tsc && npm run copy-assets",
+        "copy-assets": "copyfiles -u 1 src/manifest.json src/icons/* dist/",
+        "watch": "tsc --watch",
+        "clean": "rimraf dist"
+    },
+    "devDependencies": {
+        "@types/chrome": "^0.0.268",
+        "copyfiles": "^2.4.1",
+        "rimraf": "^5.0.5",
+        "typescript": "^5.4.5"
+    },
+    "keywords": [
+        "chrome-extension",
+        "darkMode",
+        "dark-mode"
+    ],
+    "author": "",
+    "license": "MIT"
+}
